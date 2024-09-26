@@ -6,11 +6,14 @@ GCP includes a suite of different tools, similar to Amazon Web Services (AWS). F
 * Vertex/Compute Engine VMs: virtual machines for running code that can be scaled up/down easily depending on computational needs. Vertex is built around JupyterLab so has an easy to access interface, but you can also use generic virtual machines. 
 
 To setup access in your local environment, or on some other non-Google server (e.g., Grace at Yale), do the following: 
-1. Install the `gcloud` command line tool ([details](https://cloud.google.com/sdk/docs/install))
-2. Run `gcloud auth login` from terminal, which will open a browser page. Log into whichever Google account was given permissions 
-3. Run `gcloud config set project [project_name]` (usually `model-housing`) 
+1. Ask Cody to give you gmail account permissions for projects
+2. Install the `gcloud` command line tool ([details](https://cloud.google.com/sdk/docs/install))
+3. Run `gcloud auth login` from terminal, which will open a browser page. Log into whichever Google account was given permissions 
+4. Run `gcloud config set project [project_name]` (usually `model-housing`) 
 
-Permissions, billing, etc. are all set at the project level, so any work you do has to be with the project variable configured. I also use a `communal-data' project to store data (mostly in BigQuery) that is commonly used in many different projects, e.g., shapefiles for Census tracts. 
+Permissions, billing, etc. are all set at the project level, so any work you do has to be with the project variable configured. I also use a `communal-data' project to store data (mostly in BigQuery) that is commonly used in many different projects, e.g., shapefiles for Census tracts. Everyone will get access to `communal-data', while other access may be project-specific. 
+
+To test whether your permissions work, click [this](https://console.cloud.google.com/bigquery?project=communal-data&authuser=0&ws=!1m5!1m4!4m3!1scommunal-data!2sgeos!3sbgrp_2010) to navigate to the BigQuery UI for a table in the `communal-data' project
 
 # Example usage
 
@@ -56,7 +59,7 @@ job_config = bigquery.QueryJobConfig(write_disposition='WRITE_TRUNCATE', # Overw
 query_job = client.query(query, job_config=job_config) 
 query_job.result() # Wait for result to finish. Can let it run asynchronously by just omitting this line
 ```
-For large tables (>50gb), it's often best to specify a [partition](https://cloud.google.com/bigquery/docs/partitioned-tables) column in the job config. 
+For large tables (>50gb), it's often best to specify a [partition](https://cloud.google.com/bigquery/docs/partitioned-tables) column in the job config. For example, the raw Corelogic data is partitioned on `fips_code` and the table settings require queries have some filter on that (use `fips_code>0` if you want to run query on all the data). 
 
 Creating a new BigQuery table from a pandas DataFrame:
 ```python
