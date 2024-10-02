@@ -15,6 +15,29 @@ Permissions, billing, etc. are all set at the project level, so any work you do 
 
 To test whether your permissions work, click [this](https://console.cloud.google.com/bigquery?project=communal-data&authuser=0&ws=!1m5!1m4!4m3!1scommunal-data!2sgeos!3sbgrp_2010) to navigate to the BigQuery UI for a table in the `communal-data' project
 
+# GCP Virtual Machines (`Vertex Workbench')
+We occasionally will use GCP virtual machines to run analyses. The GCP product is called [Vertex Workbench](https://cloud.google.com/vertex-ai/docs/workbench/instances/introduction?_gl=1*pos77i*_up*MQ..&gclid=Cj0KCQjwu-63BhC9ARIsAMMTLXSC3yqgl0mQJKJI27yipeFnfyqkNTdG8BAzmvsur4nen9ZlPUCQrAkaAlZFEALw_wcB&gclsrc=aw.ds). The main advantages are 1) it's fully integrated with all other GCP products, so permissioning just works; 2) you have full control over the machine, unlike with university machines; and 3) you can easily scale up/down the server resources (i.e. number of CPU cores, RAM, and GPUs) to fit current needs. The disadvantages are that it's costly, and there can be some clunkiness with connecting to the server if you don't want to use JupyterLab in the browser. 
+
+Setup:
+* Ask Cody to add permissions to your account 
+* Navigate to the Workbench UI for the given project. E.g., for `model-congestion' the UI is [https://console.cloud.google.com/vertex-ai/workbench/instances?authuser=0&project=model-congestion](here). You can change the project using the dropdown in the top left corner. Make sure you're logged into the correct Gmail account in the top right corner. 
+* Click `Create New' to create a VM. VMs are persistent -- going forward, you'll just turn on/off the same VM as you need it. Give your VM a clear name. The other default settings are fine. 
+* Once the VM is ready, click "Open JupyterLab" to open the WebUI. You'll see the `launcher' where you can open Terminal sessions, Jupyter notebooks, etc. 
+* Now you'll need to install packages, clone Github repo for whatever project you're working on, etc. -- same as you would with any new coding environment
+   * If working with R, see [here](https://cloud.google.com/architecture/data-science-with-r-on-gcp-eda#open_jupyterlab_and_install_r) for details on installing it. It is not installed by default. 
+   * It's best to write a short script to do these steps so that you don't need to repeat them each time you setup a new VM 
+* Once done using, **turn off the VM** by going back to the Workbench UI, selecting the VM, and hitting "stop" at the top
+
+Usage: 
+* Navigate to [Workbench UI](https://console.cloud.google.com/vertex-ai/workbench/instances?authuser=0&project=model-congestion), select your VM, and click "Start" at the top. It will take 1-2 minutes to turn on, then click "Open JupyterLab."
+* Turn off the VM whenever not in use
+
+Cost management:
+* Cost is based on the time that a VM is turned on. Pricing varies based on instance type (see [here](https://cloud.google.com/compute/all-pricing)]). For example, an `e2-highmem-4` instance, which has 4 CPU cores and 32GB of RAM, costs $0.18 per hour ($132 per month).
+* The quickest way to rack up costs is to forget to turn off your VM when not in use. By default, VMs will be set to turn off automatically after a set amount of time -- the default is 180 minutes. (This auto-shutdown is somewhat poorly implemented, and can shutdown if you have some script running in the background. I occasionally turn it off.)
+
+For more advanced usage and some troubleshooting, see this Wiki page. 
+
 # Example usage
 
 There are web UIs for [BigQuery](https://console.cloud.google.com/bigquery?project=model-housing) and [Buckets](https://console.cloud.google.com/storage/browser?project=model-housing). However, I primarily use GCP tools via Python. 
@@ -106,3 +129,4 @@ with fs.open('gs://communal-data/test_dict.pickle', 'wb') as handle:
 with fs.open('gs://communal-data/test_dict.pickle', 'rb') as handle:
     dict = pickle.load(handle)
 ```
+
