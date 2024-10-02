@@ -34,7 +34,9 @@ Usage:
 
 Cost management:
 * Cost is based on the time that a VM is turned on. Pricing varies based on instance type (see [here](https://cloud.google.com/compute/all-pricing)]). For example, an `e2-highmem-4` instance, which has 4 CPU cores and 32GB of RAM, costs $0.18 per hour ($132 per month).
-* Use the smallest VM that you can for the tasks at hand. If working with small datasets, you rarely will need more than 32GB of RAM. For some very large tasks, though, you may need to increase the size. Usually the constraint is RAM, not CPUs, so use the `highmem` machine types that have more RAM per CPU. Talk to Cody before increasing beyond 128GB of RAM (the largest machines, with over 750GB, cost ~$5k per month). 
+* Use the smallest VM that you can for the tasks at hand. If working with small datasets, you rarely will need more than 32GB of RAM. For some very large tasks, though, you may need to increase the size. 
+   * Usually the constraint is RAM, not CPUs, so use the `highmem` machine types that have more RAM per CPU. 
+   * Talk to Cody before increasing beyond 128GB of RAM (the largest machines, with over 750GB, cost ~$5k per month). 
 * The quickest way to rack up costs is to forget to turn off your VM when not in use. By default, VMs will be set to turn off automatically after a set amount of time -- the default is 180 minutes. (This auto-shutdown is somewhat poorly implemented, and can shutdown if you have some script running in the background. I occasionally turn it off.)
 
 For more advanced usage and some troubleshooting, see [here](https://github.com/codyfcook/project_template/wiki/Working-with-Google-Cloud-Platform-(GCP)#gcp-vms-advanced-usage--troubleshooting)
