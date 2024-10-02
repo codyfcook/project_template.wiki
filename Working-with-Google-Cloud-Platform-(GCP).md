@@ -136,3 +136,4 @@ with fs.open('gs://communal-data/test_dict.pickle', 'rb') as handle:
 # Appendix 
 
 ## GCP VMs advanced usage & troubleshooting
+TODO: setting up local access, common bugs, ...
