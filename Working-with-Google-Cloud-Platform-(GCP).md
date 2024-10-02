@@ -20,7 +20,7 @@ We occasionally will use GCP virtual machines to run analyses. The GCP product i
 
 Setup:
 * Ask Cody to add permissions to your account 
-* Navigate to the Workbench UI for the given project. E.g., for `model-congestion' the UI is [https://console.cloud.google.com/vertex-ai/workbench/instances?authuser=0&project=model-congestion](here). You can change the project using the dropdown in the top left corner. Make sure you're logged into the correct Gmail account in the top right corner. 
+* Navigate to the Workbench UI for the given project. E.g., for `model-congestion' the UI is [here](https://console.cloud.google.com/vertex-ai/workbench/instances?authuser=0&project=model-congestion). You can change the project using the dropdown in the top left corner. Make sure you're logged into the correct Gmail account in the top right corner. 
 * Click `Create New' to create a VM. VMs are persistent -- going forward, you'll just turn on/off the same VM as you need it. Give your VM a clear name. The other default settings are fine. 
 * Once the VM is ready, click "Open JupyterLab" to open the WebUI. You'll see the `launcher' where you can open Terminal sessions, Jupyter notebooks, etc. 
 * Now you'll need to install packages, clone Github repo for whatever project you're working on, etc. -- same as you would with any new coding environment
