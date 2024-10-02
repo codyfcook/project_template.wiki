@@ -130,3 +130,6 @@ with fs.open('gs://communal-data/test_dict.pickle', 'rb') as handle:
     dict = pickle.load(handle)
 ```
 
+# Appendix 
+
+## GCP VMs advanced usage & troubleshooting
