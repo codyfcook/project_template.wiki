@@ -29,11 +29,12 @@ Setup:
 * Once done using, **turn off the VM** by going back to the Workbench UI, selecting the VM, and hitting "stop" at the top
 
 Usage: 
-* Navigate to [Workbench UI](https://console.cloud.google.com/vertex-ai/workbench/instances?authuser=0&project=model-congestion), select your VM, and click "Start" at the top. It will take 1-2 minutes to turn on, then click "Open JupyterLab."
-* Turn off the VM whenever not in use
+* Navigate to [Workbench UI](https://console.cloud.google.com/vertex-ai/workbench/instances?authuser=0&project=model-congestion), select your VM, and click "Start" at the top. It will take 1-2 minutes to turn on, then click "Open JupyterLab." Turn off the VM whenever not in use
+* To change the server resources, first turn off the VM. On the Workbench UI, click on the instance name (left of where it says "Open JupyterLab"), then click "Hardware," select a different instance size (the `e2' options are usually best), then click "Submit" and restart the VM.
 
 Cost management:
 * Cost is based on the time that a VM is turned on. Pricing varies based on instance type (see [here](https://cloud.google.com/compute/all-pricing)]). For example, an `e2-highmem-4` instance, which has 4 CPU cores and 32GB of RAM, costs $0.18 per hour ($132 per month).
+* Use the smallest VM that you can for the tasks at hand. If working with small datasets, you rarely will need more than 32GB of RAM. For some very large tasks, though, you may need to increase the size. Usually the constraint is RAM, not CPUs, so use the `highmem` machine types that have more RAM per CPU. Talk to Cody before increasing beyond 128GB of RAM (the largest machines, with over 750GB, cost ~$5k per month). 
 * The quickest way to rack up costs is to forget to turn off your VM when not in use. By default, VMs will be set to turn off automatically after a set amount of time -- the default is 180 minutes. (This auto-shutdown is somewhat poorly implemented, and can shutdown if you have some script running in the background. I occasionally turn it off.)
 
 For more advanced usage and some troubleshooting, see [here](https://github.com/codyfcook/project_template/wiki/Working-with-Google-Cloud-Platform-(GCP)#gcp-vms-advanced-usage--troubleshooting)
