@@ -18,7 +18,6 @@ ssh bouchet # Connects to server
 sbatch 'vscode_slurm.sh' # Requests the compute node
 squeue --me # Checks the status of your compute nodes. You should see the job you just began.
 nano vscode_slurm.txt # Opens up the txt file so you can authenticate. Go to the website and enter the code in the txt file to complete authentication. Ctrl+X closes nano.
-
 ```
 
 2. Open VS code and connect to your compute node using the via the remote explorer icon.
