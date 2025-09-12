@@ -20,7 +20,7 @@ squeue --me # Checks the status of your compute nodes. You should see the job yo
 nano vscode_slurm.txt # Opens up the txt file so you can authenticate. Go to the website and enter the code in the txt file to complete authentication. Ctrl+X closes nano.
 ```
 
-2. Open VS code and connect to your compute node using the via the remote explorer icon.
+2. Open VS code and connect to your compute node via the remote explorer icon.
 3. Develop!
 4. Your job will end automatically after 24 hours (based on the batch file), however, cancelling early can free up resources for others if you are finished. Use the following code in the terminal to cancel your job.
 
