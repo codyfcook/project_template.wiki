@@ -13,7 +13,7 @@ Below are the steps to set up access. Steps 1 and 2 are to be complete on your l
 
 After that's set up, here's the typical process you will take to connect:
 1. Open terminal and run the following commands
-```
+```bash
 ssh bouchet # Connects to server
 sbatch 'vscode_slurm.sh' # Requests the compute node
 squeue --me # Checks the status of your compute nodes. You should see the job you just began.
@@ -24,10 +24,23 @@ nano vscode_slurm.txt # Opens up the txt file so you can authenticate. Go to the
 3. Develop!
 4. Your job will end automatically after 24 hours (based on the batch file), however, cancelling early can free up resources for others if you are finished. Use the following code in the terminal to cancel your job.
 
-```
+```bash
 squeue --me # Find your JOBID
 scancel [your JOBID] # Cancels your job
 ```
+
+NOTE: Remote Tunnel is **not permitted on Milgram** due to security requirements. See other options [here](https://docs.ycrc.yale.edu/clusters-at-yale/access/ood-vscode/#code-server).
+
+## DVC
+
+On Milgram, the SSL (Secure Sockets Layer) connections may fail when using DVC. Adding this code to your ~/.bashrc file should fix the issue by pointing any programs run from the command line to the correct location.
+
+```bash
+export SSL_CERT_FILE=/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+```
+
+Restart your terminal after to apply the change.
+
 ## Other resources
 
 YCRC has virtual drop in office hours Wednesdays 11am-12pm and Thursdays 2-3pm. A support person can help you 1:1 resolve any issues (very helpful!). See their calendar [here](https://research.computing.yale.edu/training-events) to access the Zoom link and see other events.
